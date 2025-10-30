@@ -1,0 +1,27 @@
+import logging
+from logging.handlers import RotatingFileHandler
+import os
+
+def setup_logger(name: str, log_file: str = "app.log", level=logging.INFO):
+    """
+    Sets up and returns a logger that logs to both console and a rotating file.
+    
+    :param name: Name of the logger.
+    :param log_file: Path to the log file.
+    :param level: Logging level (e.g. logging.DEBUG, logging.INFO).
+    :return: Configured logger.
+    """
+    # Create log directory if needed
+    os.makedirs(os.path.dirname(log_file) or ".", exist_ok=True)
+    
+    # Create a logger
+    logger = logging.getLogger(name)
+    logger.setLevel(level)
+    
+    # Avoid adding handlers multiple times
+    if logger.hasHandlers():
+        return logger
+
+    # Formatter for log messages
+    formatter = logging.Formatter(
+        '%(asctime)s | %(levelname)s | %(name)s | %(mess
